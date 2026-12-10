@@ -8,7 +8,7 @@ Everything we try is recorded here: research, decisions, exact commands, output,
 
 | Date | State |
 |---|---|
-| 2026-12-10 | Research done, no reproducible install path exists yet. Hardware check pending. |
+| 2026-12-10 | Research done; no reproducible install path exists yet. Hardware for remote operation chosen ([hardware](docs/hardware.md), [wiring](docs/wiring.html)). Next: buy and wire, then day-one tests. |
 
 ## Why this is hard
 
@@ -22,6 +22,8 @@ Details: [docs/research.md](docs/research.md).
 
 - `docs/research.md` – sources and what they verify, as of the date given
 - `docs/plan.md` – planned route, prerequisites and risk points
+- `docs/hardware.md` – parts list with sources
+- `docs/wiring.html` – wiring diagram for remote operation
 - `log/` – one file per working session, with commands and output
 
 ## Warning

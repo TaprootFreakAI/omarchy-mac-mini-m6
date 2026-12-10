@@ -8,11 +8,11 @@ Goal: let an agent work over SSH as far as possible. Items marked *unverified* h
 | 2 | Second Mac, macOS 14+, ~60 GB free, internet | DFU revive/restore via Finder | required | [Apple 108900](https://support.apple.com/en-us/108900) |
 | 3 | USB-C to USB-C data/charge cable (not Thunderbolt 3), direct, no hub | DFU | required | [Apple 108900](https://support.apple.com/en-us/108900) |
 | 4 | Ethernet cable into the built-in port | network under Linux (Wi-Fi not working) | required | [Warren 2026-11-18](https://joshuawarren.com/blog/omarchy-on-a-mac-mini-m6) |
-| 5 | IP KVM (PiKVM V4, JetKVM, GL.iNet Comet) + HDMI cable + USB-C cable/adapter for HID | remote screen and keyboard, incl. recoveryOS | strongly recommended; startup options on HDMI *unverified* for M6 | [Geerling 2026-06-05](https://www.jeffgeerling.com/blog/2026/i-tested-every-ip-kvm/), [PiKVM EDID](https://docs.pikvm.org/edid/) |
+| 5 | IP KVM, chosen: PiKVM V4 Plus (HTTP API, HID can be disconnected by API) + HDMI cable + USB-C cable | remote screen and keyboard, incl. recoveryOS | required for remote operation; startup options on HDMI *unverified* for M6 | [Geerling 2026-06-05](https://www.jeffgeerling.com/blog/2026/i-tested-every-ip-kvm/), [PiKVM EDID](https://docs.pikvm.org/edid/) |
 | 6 | Monitor with HDMI | fallback if the KVM shows nothing during boot | recommended | – |
 | 7 | USB-C keyboard (or USB-A + adapter) | local fallback console | recommended | – |
-| 8 | Smart plug | power-cycle remotely; with "Start up when power is connected: Always" a cold boot without a hand | optional | [Apple 125517](https://support.apple.com/125517) |
-| 9 | Button pusher (GL.iNet Fingerbot with Comet, SwitchBot Bot) | hold the power button for 1TR / DFU | optional, *unverified*; button position on M6 not documented by Apple | [GL.iNet docs](https://docs.gl-inet.com/kvm/en/user_guide/gl-rm1/console_guide/) |
+| 8 | Smart plug, chosen: Shelly, Swiss type J (local HTTP API) | power-cycle remotely; with "Start up when power is connected: Always" a cold boot without a hand | required for remote operation | [Apple 125517](https://support.apple.com/125517) |
+| 9 | Button pusher, chosen: SwitchBot Bot + SwitchBot Hub Mini (API); stand that lifts the Mac mini | hold the power button for 1TR / DFU | required for remote operation, *unverified*; button position on M6 not documented by Apple | [GL.iNet docs](https://docs.gl-inet.com/kvm/en/user_guide/gl-rm1/console_guide/) |
 
 Not needed: USB stick, external disk, HDMI capture card (the KVM covers it), Apple Configurator (Finder does DFU).
 

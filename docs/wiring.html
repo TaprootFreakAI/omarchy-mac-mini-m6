@@ -1,0 +1,232 @@
+<title>Mac mini M6 Verkabelung</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Werkbank-Schaltplan oben, darunter Einkaufsliste, Fernsteuerung, Einmal-Aufgaben, offene Punkte */
+:root {
+  --bg: #f5f7fa; --panel: #ffffff; --fg: #17202b; --muted: #5a6778; --line: #d5dce5;
+  --power: #b86a00; --net: #1f62c4; --usb: #16875a; --hdmi: #7a3fc0; --mech: #c0392b; --radio: #5a6778;
+  --warn-bg: #fff4e0; --warn-fg: #7a4800;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161d; --panel: #18202a; --fg: #e4e9ef; --muted: #98a5b5; --line: #2d3947;
+  --power: #f0a640; --net: #6aa5ff; --usb: #4fd19a; --hdmi: #b78cf2; --mech: #ff7a6b; --radio: #98a5b5;
+  --warn-bg: #3a2a10; --warn-fg: #ffd28a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11161d; --panel: #18202a; --fg: #e4e9ef; --muted: #98a5b5; --line: #2d3947;
+  --power: #f0a640; --net: #6aa5ff; --usb: #4fd19a; --hdmi: #b78cf2; --mech: #ff7a6b; --radio: #98a5b5;
+  --warn-bg: #3a2a10; --warn-fg: #ffd28a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 40px; }
+h1 { font-size: 1.9rem; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; margin: 0 0 12px; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lead { color: var(--muted); margin-top: 8px; }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.svgbox { overflow-x: auto; }
+svg { display: block; width: 100%; min-width: 760px; height: auto; color: var(--fg); font-family: var(--sans); }
+figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: 0.85rem; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { display: inline-block; width: 28px; height: 0; border-top: 3px solid; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; background: var(--panel); }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+td:first-child { font-variant-numeric: tabular-nums; color: var(--muted); width: 2.5em; }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; padding: 1px 7px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.have { color: var(--usb); } .buy { color: var(--net); } .open { color: var(--mech); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.cols > div { min-width: 0; }
+ol, ul { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.warn { background: var(--warn-bg); color: var(--warn-fg); border-radius: 8px; padding: 16px 18px; display: grid; gap: 10px; }
+.warn h2 { margin: 0; color: inherit; }
+.small { font-size: 0.85rem; color: var(--muted); }
+a { color: var(--net); }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Mac mini M6 · Verkabelung für Fernbetrieb</h1>
+    <p class="lead">Aufbau, mit dem Claude Omarchy auf dem Mac mini M6 ohne Handgriffe vor Ort installieren und im Notfall wiederbeleben kann. Stand 10.12.2026.</p>
+  </header>
+
+  <figure>
+    <div class="svgbox">
+    <svg viewBox="0 0 1000 580" role="img" aria-label="Schaltplan: Der Mac mini hängt mit HDMI und USB am KVM, mit Ethernet am Router, mit dem mittleren USB-C-Port hinten am Steuer-Mac, sein Strom läuft über einen schaltbaren Stecker, ein Knopfdrücker sitzt auf dem Power-Knopf.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker>
+      </defs>
+      <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <!-- HDMI: Mac mini -> KVM -->
+        <path d="M470 250 V205 H160 V230" style="stroke:var(--hdmi)"/>
+        <!-- USB: KVM -> Mac mini vorne -->
+        <path d="M260 300 H400" style="stroke:var(--usb)"/>
+        <!-- LAN: KVM -> Router -->
+        <path d="M100 230 V88 H420" style="stroke:var(--net)"/>
+        <!-- LAN: Mac mini -> Router -->
+        <path d="M590 250 V116" style="stroke:var(--net)"/>
+        <!-- LAN: Steuer-Mac -> Router -->
+        <path d="M820 230 V170 H640 V116" style="stroke:var(--net)"/>
+        <!-- Internet -->
+        <path d="M660 88 H760" style="stroke:var(--net)"/>
+        <!-- DFU: Mac mini mitte hinten -> Steuer-Mac -->
+        <path d="M680 320 H760" style="stroke:var(--usb)" stroke-width="5"/>
+        <!-- Strom Mac mini über Shelly -->
+        <path d="M150 530 H200" style="stroke:var(--power)"/>
+        <path d="M350 530 H380 V420 H400" style="stroke:var(--power)"/>
+        <!-- Strom KVM direkt -->
+        <path d="M200 340 V480 H120 V505" style="stroke:var(--power)" stroke-dasharray="0"/>
+        <!-- Mechanisch: Bot drückt Knopf -->
+        <path d="M545 488 V456" style="stroke:var(--mech)" stroke-width="4" marker-end="url(#ah)" color="var(--mech)"/>
+        <!-- Funk: Hub -> Bot -->
+        <path d="M760 510 H620" style="stroke:var(--radio)" stroke-width="2" stroke-dasharray="6 5"/>
+      </g>
+
+      <g font-size="12" fill="currentColor">
+        <!-- Router -->
+        <rect x="420" y="60" width="240" height="56" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="540" y="84" text-anchor="middle" font-weight="600" font-size="13">Router / Switch</text>
+        <text x="540" y="102" text-anchor="middle" fill="var(--muted)">3 freie LAN-Ports + WLAN</text>
+
+        <!-- Internet -->
+        <rect x="760" y="60" width="210" height="56" rx="28" fill="var(--panel)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="865" y="84" text-anchor="middle" font-weight="600" font-size="13">Internet</text>
+        <text x="865" y="102" text-anchor="middle" fill="var(--muted)">Tunnel zu Claude</text>
+
+        <!-- KVM -->
+        <rect x="60" y="230" width="200" height="110" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="160" y="258" text-anchor="middle" font-weight="600" font-size="13">IP-KVM (PiKVM V4)</text>
+        <text x="160" y="278" text-anchor="middle" fill="var(--muted)">sieht das Bild,</text>
+        <text x="160" y="294" text-anchor="middle" fill="var(--muted)">tippt und klickt</text>
+        <text x="160" y="322" text-anchor="middle" fill="var(--muted)" class="mono">HTTP-API</text>
+
+        <!-- Mac mini -->
+        <rect x="400" y="250" width="280" height="200" rx="22" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/>
+        <text x="540" y="345" text-anchor="middle" font-weight="600" font-size="16">Mac mini M6</text>
+        <text x="540" y="365" text-anchor="middle" fill="var(--muted)">Mac18,5 · 32 GB</text>
+        <text x="470" y="270" text-anchor="middle" fill="var(--hdmi)" font-weight="600">HDMI</text>
+        <text x="590" y="270" text-anchor="middle" fill="var(--net)" font-weight="600">Ethernet</text>
+        <text x="410" y="296" fill="var(--usb)" font-weight="600">USB-C vorne</text>
+        <text x="670" y="306" text-anchor="end" fill="var(--usb)" font-weight="600">Thunderbolt</text>
+        <text x="670" y="322" text-anchor="end" fill="var(--usb)" font-weight="600">MITTE hinten</text>
+        <text x="670" y="338" text-anchor="end" fill="var(--usb)">= DFU-Port</text>
+        <text x="410" y="416" fill="var(--power)" font-weight="600">Strom</text>
+        <text x="545" y="440" text-anchor="middle" fill="var(--mech)" font-weight="600">Power-Knopf (unten)</text>
+
+        <!-- Steuer-Mac -->
+        <rect x="760" y="230" width="210" height="140" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="865" y="258" text-anchor="middle" font-weight="600" font-size="13">Steuer-Mac</text>
+        <text x="865" y="278" text-anchor="middle" fill="var(--muted)">dein zweiter Mac</text>
+        <text x="865" y="298" text-anchor="middle" fill="var(--muted)">immer an, per SSH</text>
+        <text x="865" y="314" text-anchor="middle" fill="var(--muted)">erreichbar</text>
+        <text x="865" y="350" text-anchor="middle" fill="var(--muted)">Wiederbelebung (DFU)</text>
+
+        <!-- Steckdose -->
+        <rect x="40" y="505" width="110" height="50" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="95" y="535" text-anchor="middle" font-weight="600" font-size="13">Steckdose</text>
+
+        <!-- Shelly -->
+        <rect x="200" y="505" width="150" height="50" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="275" y="527" text-anchor="middle" font-weight="600" font-size="13">Schaltstecker</text>
+        <text x="275" y="545" text-anchor="middle" fill="var(--muted)">Shelly · WLAN</text>
+
+        <!-- Bot -->
+        <rect x="470" y="488" width="150" height="46" rx="6" fill="var(--panel)" stroke="var(--mech)" stroke-width="2"/>
+        <text x="545" y="508" text-anchor="middle" font-weight="600" font-size="13">Knopfdrücker</text>
+        <text x="545" y="525" text-anchor="middle" fill="var(--muted)">SwitchBot Bot</text>
+
+        <!-- Hub -->
+        <rect x="760" y="488" width="210" height="46" rx="6" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="865" y="508" text-anchor="middle" font-weight="600" font-size="13">SwitchBot Hub Mini</text>
+        <text x="865" y="525" text-anchor="middle" fill="var(--muted)">WLAN · API</text>
+
+        <!-- Kabel-Beschriftungen -->
+        <text x="315" y="198" text-anchor="middle" fill="var(--hdmi)">HDMI-Kabel</text>
+        <text x="330" y="292" text-anchor="middle" fill="var(--usb)">USB-C</text>
+        <text x="330" y="318" text-anchor="middle" fill="var(--muted)" font-size="11">Tastatur + Maus</text>
+        <text x="250" y="80" text-anchor="middle" fill="var(--net)">LAN</text>
+        <text x="600" y="190" fill="var(--net)">LAN</text>
+        <text x="730" y="162" text-anchor="middle" fill="var(--net)">LAN oder WLAN</text>
+        <text x="710" y="80" text-anchor="middle" fill="var(--net)">WAN</text>
+        <text x="720" y="310" text-anchor="middle" fill="var(--usb)" font-weight="600">USB-C</text>
+        <text x="720" y="342" text-anchor="middle" fill="var(--muted)" font-size="11">kein TB3</text>
+        <text x="365" y="470" text-anchor="end" fill="var(--power)">Netzkabel</text>
+        <text x="215" y="460" fill="var(--power)">Netzteil KVM</text>
+        <text x="690" y="502" text-anchor="middle" fill="var(--radio)">Bluetooth</text>
+      </g>
+    </svg>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i style="border-color:var(--power)"></i>Strom</span>
+      <span><i style="border-color:var(--net)"></i>Netzwerk</span>
+      <span><i style="border-color:var(--usb)"></i>USB-C Daten</span>
+      <span><i style="border-color:var(--hdmi)"></i>HDMI</span>
+      <span><i style="border-color:var(--mech)"></i>mechanisch</span>
+      <span><i style="border-color:var(--radio);border-top-style:dashed"></i>Funk</span>
+    </div>
+    <figcaption>Der Mac mini hat drei Wege nach aussen: Bild und Tastatur über das KVM, Netzwerk über den Router und den mittleren USB-C-Port hinten als Rettungsleitung zum Steuer-Mac. Strom und Power-Knopf sind fernschaltbar. Das KVM hängt direkt an der Steckdose, damit es beim Ausschalten des Mac mini erreichbar bleibt.</figcaption>
+  </figure>
+
+  <section>
+    <h2>Einkaufsliste</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>Teil</th><th>Wozu</th><th>Hinweis</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Mac mini M6, 32 GB</td><td>Zielgerät</td><td>Muss <code>Mac18,5</code> melden.</td><td><span class="tag have">vorhanden</span></td></tr>
+        <tr><td>2</td><td>Zweiter Mac (Steuer-Mac)</td><td>Notfall-Wiederbelebung, Brücke ins Heimnetz</td><td>macOS 14 oder neuer, 60 GB frei, bleibt dauerhaft eingeschaltet.</td><td><span class="tag have">vorhanden</span></td></tr>
+        <tr><td>3</td><td>USB-C-auf-USB-C-Kabel, Daten + Laden</td><td>Rettungsleitung</td><td>Kein Thunderbolt-3-Kabel, kein Hub. Steckt im <b>mittleren</b> USB-C-Port hinten.</td><td><span class="tag have">vorhanden</span></td></tr>
+        <tr><td>4</td><td>PiKVM V4 Plus</td><td>Bild sehen, tippen, klicken – auch beim Start und im Wiederherstellungsmodus</td><td>Hat eine dokumentierte HTTP-API und kann die USB-Verbindung per Befehl trennen, damit bei der Wiederbelebung keine fremden Geräte am Mac mini hängen.</td><td><span class="tag buy">kaufen</span></td></tr>
+        <tr><td>5</td><td>HDMI-Kabel, 1 m</td><td>Bild zum KVM</td><td>–</td><td><span class="tag buy">kaufen</span></td></tr>
+        <tr><td>6</td><td>USB-C-Kabel, 1 m</td><td>Tastatur und Maus vom KVM</td><td>Passend zum Ziel-Anschluss des KVM, an einen der vorderen USB-C-Ports.</td><td><span class="tag buy">kaufen</span></td></tr>
+        <tr><td>7</td><td>3 × Netzwerkkabel</td><td>Mac mini, KVM, Steuer-Mac ins LAN</td><td>WLAN geht unter Linux auf dem M6 noch nicht.</td><td><span class="tag buy">kaufen</span></td></tr>
+        <tr><td>8</td><td>Shelly-Schaltstecker, Schweizer Ausführung (Typ J)</td><td>Strom ein/aus, Kaltstart</td><td>Lokale HTTP-API, ohne Cloud. Ausführung CH beim Kauf prüfen.</td><td><span class="tag buy">kaufen</span></td></tr>
+        <tr><td>9</td><td>SwitchBot Bot</td><td>Hält den Power-Knopf</td><td>Haltezeit lange genug für die Startoptionen ist nicht von SwitchBot belegt.</td><td><span class="tag buy">kaufen</span></td></tr>
+        <tr><td>10</td><td>SwitchBot Hub Mini</td><td>Macht den Bot über das Netz steuerbar</td><td>–</td><td><span class="tag buy">kaufen</span></td></tr>
+        <tr><td>11</td><td>Ständer, der den Mac mini anhebt</td><td>Platz für den Bot unter dem Knopf</td><td>Beim M4 sitzt der Knopf unten hinten links. Für den M6 hat Apple die Lage nicht dokumentiert, vor dem Kauf nachsehen.</td><td><span class="tag buy">kaufen</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:10px">Nicht nötig: Monitor, Tastatur, USB-Stick, externe Platte, Capture-Karte, Apple Configurator.</p>
+  </section>
+
+  <section class="cols">
+    <div>
+      <h2>Was ich damit selbst mache</h2>
+      <ul>
+        <li><b>macOS einrichten</b> und Fernzugang einschalten: über das KVM.</li>
+        <li><b>Aus- und einschalten, Kaltstart:</b> über den Shelly.</li>
+        <li><b>Wiederherstellungsmodus:</b> der Bot hält den Knopf, ich sehe die Startoptionen im KVM und tippe das Passwort.</li>
+        <li><b>Startsicherheit freischalten</b> (<code>bputil</code>, <code>kmutil</code>): im Terminal des Wiederherstellungsmodus über die KVM-Tastatur.</li>
+        <li><b>Linux installieren und pflegen:</b> per SSH über das Netzwerkkabel.</li>
+        <li><b>Wiederbelebung:</b> KVM-USB trennen, Strom aus, Bot hält den Knopf, Strom an, dann vom Steuer-Mac aus wiederbeleben.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Was du einmal machst</h2>
+      <ol>
+        <li>Alles verkabeln wie oben gezeichnet und den Bot auf den Power-Knopf kleben.</li>
+        <li>Shelly und SwitchBot Hub per App ins WLAN bringen.</li>
+        <li>Am Steuer-Mac die Entfernte Anmeldung einschalten und ihn in den Tunnel aufnehmen.</li>
+        <li>Mir die Zugänge zu KVM, Shelly und SwitchBot geben. Ich lege sie verschlüsselt ab.</li>
+      </ol>
+      <p class="small" style="margin-top:10px">Danach brauche ich dich nur noch, wenn einer der drei offenen Punkte unten scheitert.</p>
+    </div>
+  </section>
+
+  <section class="warn">
+    <h2>Noch nicht belegt</h2>
+    <p>Drei Dinge hat für den M6 noch niemand öffentlich gezeigt. Ich teste sie am ersten Tag, bevor ich am System etwas verändere. Scheitert eines, braucht es genau an dieser Stelle doch eine Hand vor Ort.</p>
+    <ol>
+      <li>Zeigt der Mac mini die Startoptionen und den Wiederherstellungsmodus über HDMI, also im KVM?</li>
+      <li>Hält der Bot den Knopf lange genug, und lässt er sich unter dem Mac mini befestigen?</li>
+      <li>Klappt der Wiederbelebungsmodus mit Strom aus, Knopf gehalten, Strom an, alles ferngesteuert?</li>
+    </ol>
+  </section>
+
+  <p class="small">Quellen: <a href="https://support.apple.com/en-us/120694">Apple 120694 (DFU-Port)</a> · <a href="https://support.apple.com/en-us/108900">Apple 108900 (Wiederbeleben)</a> · <a href="https://asahilinux.org/docs/platform/security/">Asahi: Sicherheitsmodell</a> · <a href="https://joshuawarren.com/blog/omarchy-on-a-mac-mini-m6">Joshua Warren, 18.11.2026</a> · <a href="https://www.macrumors.com/2024/10/29/m4-mac-mini-bottom-power-button/">MacRumors: Knopf beim M4</a> · <a href="https://github.com/TaprootFreakAI/omarchy-mac-mini-m6">Projekt-Repo</a></p>
+</div>
